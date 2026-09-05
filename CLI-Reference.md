@@ -214,6 +214,34 @@ exist, or exist and be empty.
 
 ---
 
+## `update`
+
+```bash
+rupico update --check    # report only
+rupico update            # download, verify and replace this executable
+```
+
+Checks GitHub Releases for a newer version, downloads the archive for your
+platform, verifies it against the release's published `SHA256SUMS`, and
+replaces the running executable.
+
+**It fails closed.** If the release publishes no `SHA256SUMS`, or the listing
+does not cover the archive, or the digest does not match, nothing is
+installed. A malformed version tag is never treated as newer.
+
+Only the binary you invoked is replaced. If you use both `rupico` and the
+desktop app, update each one — the GUI has its own **Check for updates** in the
+version button on its toolbar.
+
+Nothing happens automatically: there is no background check and no network
+traffic unless you run this command.
+
+If the executable lives somewhere you cannot write (a system-wide install, or
+one managed by a package manager), the update fails with a message saying so —
+update it the way you installed it instead.
+
+---
+
 ## `repl`
 
 A bare-bones terminal bridge to the device REPL.

@@ -120,6 +120,19 @@ The same engine and the same ignore rules as the CLI apply — see
 The "Delete files on the destination that are not on the source" checkbox is
 mirror mode — the same as `--delete`.
 
+## Updates
+
+The version button at the right of the toolbar opens the **Updates** dialog.
+**Check for updates** queries GitHub Releases; if something newer exists,
+**Download and install** fetches it, verifies it against the release's
+`SHA256SUMS`, and replaces the running application. Restart to use it.
+
+The check runs on a worker thread, so the window stays responsive — unlike
+device I/O, which is still on the UI thread.
+
+Only the desktop app is updated here. The command-line tool updates separately
+with `rupico update`.
+
 ## Error handling
 
 Device errors appear as a dismissible banner above the editor.
