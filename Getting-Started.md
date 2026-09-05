@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- A recent Rust toolchain (`rustup` recommended). rustc **1.92 or newer** is
+- A recent Rust toolchain (`rustup` recommended). rustc **1.95 or newer** is
   required and enforced via `rust-version` in `Cargo.toml`.
 - A board flashed with MicroPython — a Raspberry Pi Pico, or anything else
   exposing a MicroPython raw REPL over serial.

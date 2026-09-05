@@ -85,5 +85,5 @@ The CLI is the supported interface and is the right tool for bulk transfers.
 The GUI is usable but still labelled experimental — its device I/O runs on the
 UI thread, so the window briefly freezes during long operations.
 
-Requires a recent Rust toolchain (rustc **1.92+**, enforced by `rust-version`
+Requires a recent Rust toolchain (rustc **1.95+**, enforced by `rust-version`
 in `Cargo.toml`).

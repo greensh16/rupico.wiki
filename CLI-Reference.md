@@ -89,6 +89,12 @@ rupico -p $P ls -l /         # type, size, modified time
 rupico -p $P ls --json /app
 ```
 
+| Flag | |
+|---|---|
+| `-R, --recursive` | Recurse into subdirectories |
+| `-l, --long` | Show type, size and modification time |
+| `--json` | JSON instead of text |
+
 Note that modification times come from the device, which on a board without a
 battery-backed clock are not meaningful. Do not build tooling on them — see
 [How sync decides](Syncing#how-sync-decides).
