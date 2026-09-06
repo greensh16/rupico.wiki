@@ -21,14 +21,19 @@ it belongs in the library instead.
 ## Commands
 
 ```bash
-cargo run -- --help                 # the CLI
-cargo run --bin rupico_gui          # the desktop app
-cargo test                          # everything
-cargo test --test cli_smoke         # integration tests only
-cargo test strip_ok_banner          # any substring of a test name
+cargo run -- --help                        # the CLI
+cargo run --features gui --bin rupico_gui  # the desktop app
+cargo test --all-features                  # everything
+cargo test --test cli_smoke                # integration tests only
+cargo test strip_ok_banner                 # any substring of a test name
 cargo fmt
 cargo clippy --all-targets --all-features
 ```
+
+The desktop app is behind the `gui` feature, so remember `--features gui` (or
+`--all-features`) when building or testing anything that touches it. CI checks
+both shapes: the default CLI-only build that `cargo install rupico` produces,
+and the full build that release archives are made from.
 
 ## Testing without hardware
 

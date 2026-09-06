@@ -12,23 +12,31 @@
 
 ## Install
 
+Prebuilt binaries for macOS, Linux and Windows are attached to every
+[release](https://github.com/greensh16/rupico/releases); each archive contains
+both `rupico` and `rupico_gui`.
+
+From crates.io:
+
+```bash
+cargo install rupico                    # CLI only
+cargo install rupico --features gui     # CLI plus the desktop app
+```
+
+The desktop app sits behind the `gui` feature because it pulls in a graphics
+stack that more than doubles the dependency count — most people installing the
+CLI do not want to compile it.
+
+Or from a clone:
+
 ```bash
 git clone https://github.com/greensh16/rupico
 cd rupico
-cargo install --path .
-```
+cargo install --path .                    # CLI only
+cargo install --path . --features gui     # both
 
-That puts `rupico` in `~/.cargo/bin`. From inside the repository you can also
-run it without installing:
-
-```bash
-cargo run -- --help
-```
-
-The desktop app is a second binary:
-
-```bash
-cargo run --bin rupico_gui
+cargo run -- --help                       # without installing
+cargo run --features gui --bin rupico_gui # the desktop app
 ```
 
 ## Finding your board

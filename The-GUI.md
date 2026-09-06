@@ -3,7 +3,41 @@
 A desktop app over the same library the CLI uses.
 
 ```bash
-cargo run --bin rupico_gui
+cargo run --features gui --bin rupico_gui
+```
+
+The GUI is behind the `gui` Cargo feature, so a plain `cargo install rupico`
+does not build it. Release archives contain it already; to install it from
+source use `cargo install rupico --features gui`.
+
+## Installing the desktop app
+
+**macOS.** The release archive contains `rupico.app`. Drag it to
+`/Applications` and launch it like any other app — no terminal window appears.
+
+The app is ad-hoc signed but **not notarised**, so the first launch is blocked
+by Gatekeeper with "cannot be opened because the developer cannot be verified".
+Right-click the app and choose **Open**, then confirm; macOS remembers the
+choice. Equivalently:
+
+```bash
+xattr -d com.apple.quarantine /Applications/rupico.app
+```
+
+Notarising properly would need a paid Apple Developer account and signing
+secrets in CI.
+
+**Linux.** The archive includes `rupico.desktop`. Put `rupico_gui` on your
+`PATH` and copy the desktop entry into `~/.local/share/applications/` to get
+the app in your launcher.
+
+**Windows.** Run `rupico_gui.exe` directly — release builds detach the console,
+so no command window appears alongside it.
+
+**Running the app's binary from a terminal** (macOS) is still possible:
+
+```bash
+/Applications/rupico.app/Contents/MacOS/rupico_gui
 ```
 
 > [!NOTE]
